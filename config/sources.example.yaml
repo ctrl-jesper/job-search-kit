@@ -1,0 +1,208 @@
+# =============================================================================
+# sources.yaml — where the scanner looks for jobs
+# =============================================================================
+#
+# HOW TO USE THIS FILE
+#   1. Copy it:  cp config/sources.example.yaml config/sources.yaml
+#   2. Delete the example employers that are not relevant to you.
+#   3. Add your own. Instructions for finding the right token are below.
+#   4. Check your work:  python3 app/scanner.py --dry-run
+#
+# The scanner never guesses. It only looks at what is listed here, so this
+# file is the single lever that decides what your job board contains.
+#
+# Everything below the `employers:` key was fetched live and confirmed to
+# return real postings on 2026-08-20. If an employer moves to a different
+# hiring system the fetch will fail, the scan will carry on, and the failure
+# is written into data/latest_scan.json so you can see it on the dashboard.
+#
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# EMPLOYERS
+# -----------------------------------------------------------------------------
+# Companies whose vacancy list the scanner reads directly from their applicant
+# tracking system (ATS). This is the reliable half of the scan: it is a proper
+# data feed, not a scraped web page.
+#
+# Fields:
+#   name         Display name, shown on the dashboard. Anything you like.
+#   ats          One of: greenhouse | lever | ashby | smartrecruiters
+#   board_token  The company's identifier inside that ATS (see below).
+#   category     Optional. A free-text tag used as a dashboard filter, e.g.
+#                "finance", "public-sector", "industry". Defaults to "employer".
+#   industries   Optional list of tags, shown as chips on the dashboard.
+#   careers_url  Optional. The human-readable careers page. Used only as a
+#                link on the dashboard when a fetch fails.
+#   country      SmartRecruiters only. A two-letter code, e.g. "dk". Large
+#                retailers post thousands of jobs across Europe; this narrows
+#                the fetch to one country before anything is scored.
+#   region       Lever only. Set to "eu" for companies on Lever's EU-hosted
+#                service (their board URL starts jobs.eu.lever.co instead of
+#                jobs.lever.co). Omit for the default US-hosted service.
+#
+# HOW TO FIND THE board_token
+#   Open the company's careers page and look at the address bar.
+#     boards.greenhouse.io/COMPANY          -> ats: greenhouse,       token COMPANY
+#     job-boards.greenhouse.io/COMPANY      -> ats: greenhouse,       token COMPANY
+#     jobs.lever.co/COMPANY                 -> ats: lever,            token COMPANY
+#     jobs.eu.lever.co/COMPANY              -> ats: lever + region eu, token COMPANY
+#     jobs.ashbyhq.com/COMPANY              -> ats: ashby,            token COMPANY
+#     jobs.smartrecruiters.com/COMPANY      -> ats: smartrecruiters,  token COMPANY
+#   Many companies host their careers page on their own domain but still load
+#   the jobs from one of these. If in doubt, click through to a single job ad
+#   and look at where the "Apply" button sends you.
+#
+# The eight examples below are deliberately spread across industries so you can
+# see what a working entry looks like in each ATS. They are examples, not
+# recommendations. Replace them with the employers you actually want to watch.
+
+employers:
+
+  # --- Software / online reviews -------------------------------------------
+  - name: Trustpilot
+    ats: greenhouse
+    board_token: trustpilot
+    category: tech
+    industries: [Software, Consumer Internet]
+    careers_url: https://careers.trustpilot.com/
+
+  # --- Consumer tech / sustainability --------------------------------------
+  - name: Too Good To Go
+    ats: greenhouse
+    board_token: toogoodtogo
+    category: tech
+    industries: [Consumer Internet, Sustainability]
+    careers_url: https://careers.toogoodtogo.com/
+
+  # --- Enterprise SaaS ------------------------------------------------------
+  # Note the `region: eu` line. Siteimprove is on Lever's EU-hosted service,
+  # so the scanner has to call api.eu.lever.co rather than api.lever.co.
+  - name: Siteimprove
+    ats: lever
+    board_token: siteimprove
+    region: eu
+    category: tech
+    industries: [Software]
+    careers_url: https://jobs.eu.lever.co/siteimprove
+
+  # --- Banking --------------------------------------------------------------
+  - name: SEB
+    ats: lever
+    board_token: seb
+    region: eu
+    category: finance
+    industries: [Banking]
+    careers_url: https://jobs.eu.lever.co/seb
+
+  # --- Fintech --------------------------------------------------------------
+  - name: Pleo
+    ats: ashby
+    board_token: pleo
+    category: finance
+    industries: [Fintech]
+    careers_url: https://jobs.ashbyhq.com/pleo
+
+  # --- Digital banking ------------------------------------------------------
+  - name: Lunar
+    ats: ashby
+    board_token: lunar
+    category: finance
+    industries: [Fintech, Banking]
+    careers_url: https://jobs.ashbyhq.com/lunar
+
+  # --- Health technology ----------------------------------------------------
+  - name: Corti
+    ats: ashby
+    board_token: corti
+    category: health
+    industries: [Health Tech, AI]
+    careers_url: https://jobs.ashbyhq.com/corti
+
+  # --- Retail ---------------------------------------------------------------
+  # `country: dk` matters here. Without it this board returns several thousand
+  # postings from across Europe and the scan gets slow for no benefit.
+  - name: JYSK
+    ats: smartrecruiters
+    board_token: JYSK
+    country: dk
+    category: retail
+    industries: [Retail]
+    careers_url: https://jobs.smartrecruiters.com/JYSK
+
+  # --- A second SmartRecruiters example, switched off ------------------------
+  # Uncomment to include. Kept here so you can see that the `country` filter is
+  # optional and that SmartRecruiters tokens are case-sensitive.
+  # - name: Securitas
+  #   ats: smartrecruiters
+  #   board_token: Securitas
+  #   country: dk
+  #   category: services
+  #   industries: [Security Services]
+
+
+# -----------------------------------------------------------------------------
+# AGGREGATORS
+# -----------------------------------------------------------------------------
+# Danish job boards that are searched by keyword rather than read company by
+# company. The scanner builds one search per query in keywords.yaml
+# (`aggregator_queries`) and substitutes it into `url_template` at {query}.
+#
+# Fields:
+#   name          Display name.
+#   url_template  A search URL with {query} where the search term goes. The
+#                 term is URL-encoded for you, so Danish letters are fine.
+#   mode          parse  the scanner reads the results out of the page
+#                 manual the scanner does not read the page; it records the
+#                        search URL so the dashboard can offer it as a link
+#   parser        Required when mode is `parse`. The only parser that ships
+#                 today is `jobindex`. Adding another one means adding code,
+#                 so leave this alone unless you are editing app/scanner.py.
+#   note          Free text, shown on the dashboard next to manual sources.
+#
+# WHY SOME BOARDS ARE `manual`
+#   A board is only set to `parse` when its results can be read reliably from
+#   the page it returns. Where that is not true, the honest thing is to hand
+#   you the search link rather than to report an empty result as if it were a
+#   real scan. Both boards below were tested on 2026-08-20:
+#     Jobnet  redirects its search to MitID login, so there is nothing to read.
+#     TheHub  renders its results in the browser after the page loads, so the
+#             page the scanner receives contains almost no jobs.
+
+aggregators:
+
+  - name: Jobindex
+    url_template: https://www.jobindex.dk/jobsoegning?q={query}
+    mode: parse
+    parser: jobindex
+    note: Denmark's largest job board. Results are read from the search page.
+
+  - name: Jobnet
+    url_template: https://job.jobnet.dk/CV/FindWork?SearchString={query}
+    mode: manual
+    note: >-
+      The public employment service board. The search requires MitID login,
+      so the dashboard links to the search instead of scanning it.
+
+  - name: TheHub
+    url_template: https://thehub.io/jobs?search={query}&location=Denmark
+    mode: manual
+    note: >-
+      Nordic startup and scale-up jobs. Results load in the browser, so the
+      dashboard links to the search instead of scanning it.
+
+
+# -----------------------------------------------------------------------------
+# FETCH SETTINGS
+# -----------------------------------------------------------------------------
+# Sensible defaults. Raise `timeout_seconds` if you are on a slow connection.
+# `max_jobs_per_source` is a safety valve so one very large board cannot
+# dominate a scan; it is applied before scoring.
+
+settings:
+  timeout_seconds: 25
+  max_jobs_per_source: 400
+  # Seconds to wait between requests. Being a polite visitor costs you nothing
+  # and keeps you from being rate-limited.
+  delay_between_requests: 0.5

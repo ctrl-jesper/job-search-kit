@@ -1,0 +1,22 @@
+# Personal data — never committed
+my-cvs/
+outputs/
+config/profile.md
+config/sources.yaml
+config/keywords.yaml
+
+# Runtime data — the tracker DB and everything derived from real job ads
+data/tracker.json
+data/latest_scan.json
+data/dismissed.json
+data/history/
+data/jds/
+dashboard.html
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.server.pid

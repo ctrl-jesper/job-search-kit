@@ -1,0 +1,67 @@
+[
+  {
+    "id": "aaaaaaa1-1111-4111-8111-111111111111",
+    "text": "Lead Business Analyst",
+    "hostedUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa1-1111-4111-8111-111111111111",
+    "applyUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa1-1111-4111-8111-111111111111/apply",
+    "createdAt": 1785312000000,
+    "country": "DK",
+    "workplaceType": "hybrid",
+    "categories": {
+      "commitment": "Full-Time",
+      "department": "Operations",
+      "location": "Copenhagen",
+      "team": "Business Intelligence",
+      "allLocations": ["Copenhagen"]
+    },
+    "descriptionPlain": "Shape how the business measures itself."
+  },
+  {
+    "id": "aaaaaaa2-2222-4222-8222-222222222222",
+    "text": "Business Analyst",
+    "hostedUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa2-2222-4222-8222-222222222222",
+    "applyUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa2-2222-4222-8222-222222222222/apply",
+    "createdAt": 1785398400000,
+    "country": "GB",
+    "workplaceType": "onsite",
+    "categories": {
+      "commitment": "Full-Time",
+      "department": "Finance",
+      "location": "London",
+      "allLocations": ["London", "Manchester"]
+    },
+    "descriptionPlain": "UK-based analyst role."
+  },
+  {
+    "id": "aaaaaaa3-3333-4333-8333-333333333333",
+    "text": "Operations Manager",
+    "hostedUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa3-3333-4333-8333-333333333333",
+    "applyUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa3-3333-4333-8333-333333333333/apply",
+    "createdAt": 1785484800000,
+    "country": "DK",
+    "workplaceType": "remote",
+    "categories": {
+      "commitment": "Full-Time",
+      "department": "Operations",
+      "location": "Aarhus",
+      "allLocations": ["Aarhus"]
+    },
+    "descriptionPlain": "Run the day-to-day."
+  },
+  {
+    "id": "aaaaaaa4-4444-4444-8444-444444444444",
+    "text": "Studentermedhjælper til data",
+    "hostedUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa4-4444-4444-8444-444444444444",
+    "applyUrl": "https://jobs.eu.lever.co/havbo/aaaaaaa4-4444-4444-8444-444444444444/apply",
+    "createdAt": 1785571200000,
+    "country": "DK",
+    "workplaceType": "onsite",
+    "categories": {
+      "commitment": "Part-Time",
+      "department": "Data",
+      "location": "København",
+      "allLocations": ["København"]
+    },
+    "descriptionPlain": "15 timer om ugen."
+  }
+]

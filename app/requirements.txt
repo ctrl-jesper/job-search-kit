@@ -1,0 +1,6 @@
+requests>=2.31
+PyYAML>=6.0
+python-docx>=1.1
+reportlab>=4.0
+# Only used to run the kit's own test suite: .venv/bin/python -m pytest app/tests -v
+pytest>=8.0

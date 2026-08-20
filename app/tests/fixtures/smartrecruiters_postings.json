@@ -1,0 +1,77 @@
+{
+  "offset": 0,
+  "limit": 100,
+  "totalFound": 2,
+  "content": [
+    {
+      "id": "744000100000001",
+      "name": "Operations Manager",
+      "uuid": "ccccccc1-1111-4111-8111-111111111111",
+      "refNumber": "REF10001P",
+      "company": {
+        "identifier": "Kildevang",
+        "name": "Kildevang"
+      },
+      "releasedDate": "2026-08-11T10:20:14.355Z",
+      "location": {
+        "city": "Odense",
+        "country": "dk",
+        "region": "",
+        "remote": false
+      },
+      "industry": {
+        "id": "retail",
+        "label": "Retail"
+      },
+      "department": {},
+      "function": {
+        "id": "general_business",
+        "label": "General Business"
+      },
+      "typeOfEmployment": {
+        "id": "permanent",
+        "label": "Full-time"
+      },
+      "experienceLevel": {
+        "id": "mid_senior_level",
+        "label": "Mid-Senior Level"
+      },
+      "visibility": "PUBLIC"
+    },
+    {
+      "id": "744000100000002",
+      "name": "Butiksassistent",
+      "uuid": "ccccccc2-2222-4222-8222-222222222222",
+      "refNumber": "REF10002P",
+      "company": {
+        "identifier": "Kildevang",
+        "name": "Kildevang"
+      },
+      "releasedDate": "2026-08-12T10:20:14.355Z",
+      "location": {
+        "city": "Aalborg",
+        "country": "dk",
+        "region": "",
+        "remote": false
+      },
+      "industry": {
+        "id": "retail",
+        "label": "Retail"
+      },
+      "department": {},
+      "function": {
+        "id": "sales",
+        "label": "Sales"
+      },
+      "typeOfEmployment": {
+        "id": "permanent",
+        "label": "Part-time"
+      },
+      "experienceLevel": {
+        "id": "entry_level",
+        "label": "Entry Level"
+      },
+      "visibility": "PUBLIC"
+    }
+  ]
+}

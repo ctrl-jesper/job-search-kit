@@ -1,0 +1,53 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "bbbbbbb1-1111-4111-8111-111111111111",
+      "title": "Head of Operations",
+      "department": "Operations",
+      "team": "Operations",
+      "employmentType": "FullTime",
+      "location": "Copenhagen",
+      "secondaryLocations": [{ "location": "Aarhus", "address": null }],
+      "publishedAt": "2026-08-04T08:30:00.000+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "Hybrid",
+      "jobUrl": "https://jobs.ashbyhq.com/fjordbank/bbbbbbb1-1111-4111-8111-111111111111",
+      "applyUrl": "https://jobs.ashbyhq.com/fjordbank/bbbbbbb1-1111-4111-8111-111111111111/application",
+      "descriptionPlain": "Lead the operations function."
+    },
+    {
+      "id": "bbbbbbb2-2222-4222-8222-222222222222",
+      "title": "Data Analyst",
+      "department": "Data",
+      "team": "Analytics",
+      "employmentType": "FullTime",
+      "location": "Lisbon",
+      "secondaryLocations": [],
+      "publishedAt": "2026-08-06T08:30:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "jobUrl": "https://jobs.ashbyhq.com/fjordbank/bbbbbbb2-2222-4222-8222-222222222222",
+      "applyUrl": "https://jobs.ashbyhq.com/fjordbank/bbbbbbb2-2222-4222-8222-222222222222/application",
+      "descriptionPlain": "Remote-friendly analytics role."
+    },
+    {
+      "id": "bbbbbbb3-3333-4333-8333-333333333333",
+      "title": "Product Manager",
+      "department": "Product",
+      "team": "Core",
+      "employmentType": "FullTime",
+      "location": "Copenhagen",
+      "secondaryLocations": [],
+      "publishedAt": "2026-08-07T08:30:00.000+00:00",
+      "isListed": false,
+      "isRemote": false,
+      "workplaceType": "Onsite",
+      "jobUrl": "https://jobs.ashbyhq.com/fjordbank/bbbbbbb3-3333-4333-8333-333333333333",
+      "applyUrl": "https://jobs.ashbyhq.com/fjordbank/bbbbbbb3-3333-4333-8333-333333333333/application",
+      "descriptionPlain": "Unlisted draft posting."
+    }
+  ]
+}

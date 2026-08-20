@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  Trimmed copy of a Jobindex search-results page, kept only as far as the
+  parser needs it. The markup nesting, class names, and the data-click
+  tracking attribute mirror the live page as observed on 2026-08-20; the
+  employers and job titles are invented.
+
+  The third result is deliberately delivered the way the live page delivers
+  part of its results: inside a JavaScript object, with the markup
+  JSON-escaped. The parser has to un-escape before it can read it.
+-->
+<html lang="da">
+<head><title>Jobsøgning</title></head>
+<body>
+<div id="jobsearch">
+
+<div id="jobad-wrapper-h2000001" data-jobsearch_position='1'>
+<div class="jobsearch-result">
+<div class="PaidJob">
+  <div class="jix_toolbar jix_toolbar_top">
+    <div class="jix-toolbar-top__company">
+      <a data-click="/c?t=h2000001&amp;ctx=w&amp;u=11111111" href="https://kildevang.example.dk/" rel="noopener" target="_blank">Kildevang A/S</a>
+    </div>
+  </div>
+  <div class="PaidJob-inner">
+    <h4><A HREF="https://www.jobindex.dk/jobannonce/h2000001/operations-manager-til-norden" data-click="/c?t=h2000001&amp;ctx=w&amp;jsid=999&amp;jsp=1" rel="noopener" target="_blank">Operations Manager til Norden</a></h4>
+    <p>Vi søger en erfaren driftsprofil.</p>
+  </div>
+</div>
+</div>
+</div>
+
+<div id="jobad-wrapper-h2000002" data-jobsearch_position='2'>
+<div class="jobsearch-result">
+<div class="PaidJob">
+  <div class="jix_toolbar jix_toolbar_top">
+    <div class="jix-toolbar-top__company">
+      <a data-click="/c?t=h2000002&amp;ctx=w&amp;u=22222222" href="https://havbo.example.dk/" rel="noopener" target="_blank">Havbo Gruppen</a>
+    </div>
+  </div>
+  <div class="PaidJob-inner">
+    <h4><A HREF="https://havbo.example.dk/karriere/praktikant-analyse" data-click="/c?t=h2000002&amp;ctx=w&amp;jsid=999&amp;jsp=2" rel="noopener" target="_blank">Praktikant til analyseafdelingen</a></h4>
+    <p>Et l&aelig;rerigt praktikophold.</p>
+  </div>
+</div>
+</div>
+</div>
+
+<div id="jobad-wrapper-h2000004" data-jobsearch_position='4'>
+<div class="jobsearch-result">
+<div class="OrdinaryJob">
+  <div class="PaidJob-inner">
+    <h4>Ingen ledige stillinger</h4>
+    <p>Et resultat uden link, som parseren skal springe over.</p>
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+//<![CDATA[
+var Stash = {"jobsearch":{"results":[{"tid":"h2000003","home_workplace":false,"html":"<div id=\"jobad-wrapper-h2000003\" data-jobsearch_position='3'><div class=\"jobsearch-result\">\n<div class=\"PaidJob\">\n<div class=\"jix_toolbar jix_toolbar_top\">\n<div class=\"jix-toolbar-top__company\">\n<a data-click=\"\/c?t=h2000003&amp;ctx=w&amp;u=33333333\" href=\"https:\/\/nordlys.example.dk\/\" rel=\"noopener\" target=\"_blank\">Nordlys Software<\/a>\n<\/div>\n<\/div>\n<div class=\"PaidJob-inner\">\n<h4><A HREF=\"https:\/\/www.jobindex.dk\/jobannonce\/h2000003\/senior-analytiker\" data-click=\"\/c?t=h2000003&amp;ctx=w&amp;jsid=999&amp;jsp=3\" rel=\"noopener\" target=\"_blank\">Senior Analytiker<\/a><\/h4>\n<\/div>\n<\/div>\n<\/div><\/div>"}]}};
+//]]>
+</script>
+</body>
+</html>

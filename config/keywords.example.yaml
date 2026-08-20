@@ -1,0 +1,205 @@
+# =============================================================================
+# keywords.yaml — how the scanner decides which jobs are worth showing you
+# =============================================================================
+#
+# HOW TO USE THIS FILE
+#   1. Copy it:  cp config/keywords.example.yaml config/keywords.yaml
+#   2. Replace the example terms with the words that appear in job titles you
+#      would actually apply for.
+#   3. Check your work:  python3 app/scanner.py --dry-run
+#
+# There is no AI in the scoring. Every job gets a number that comes from adding
+# up the rules below, which means two scans of the same job always produce the
+# same score, and you can always work out why a job did or did not appear.
+#
+# THE SCORE, IN ORDER
+#   1. If any `exclude_terms` word appears in the title, the job is dropped.
+#   2. If no `title_terms` word appears in the title, the job is dropped.
+#      This is the gate that keeps the board small. A job has to look like the
+#      kind of job you want before anything else is considered.
+#   3. Points are added: the highest-scoring title term, plus every seniority
+#      term found, plus the best location match.
+#   4. Location rules are applied (see the two location flags below).
+#   5. Jobs scoring `minimum_score` or above are kept.
+#
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# MINIMUM SCORE
+# -----------------------------------------------------------------------------
+# The cut-off. Start here, then adjust after your first real scan:
+#   too many irrelevant jobs  -> raise it, or tighten title_terms
+#   too few jobs              -> lower it, or add title_terms
+minimum_score: 8
+
+
+# -----------------------------------------------------------------------------
+# TITLE TERMS
+# -----------------------------------------------------------------------------
+# The heart of the file. A term is `phrase: weight`. The scanner looks for the
+# phrase in the job title, matching whole words only and ignoring capitals, so
+# `analyst` matches "Senior Analyst" but not "analytical".
+#
+# Weight is how well that phrase describes a job you want:
+#   10  exactly the job you are looking for
+#    7  a close neighbour you would seriously consider
+#    4  adjacent; worth seeing but not what you are hunting
+# Only the single highest-weighted match counts, so listing many overlapping
+# phrases does not inflate a score.
+#
+# The matched phrase also becomes the job's "family" on the dashboard, which is
+# what the family filter groups by.
+#
+# The list below is a deliberately mixed illustration across several industries
+# so you can see the shape of it. Yours should be much narrower. Ten to twenty
+# terms that genuinely describe your target roles beats a hundred that do not.
+
+title_terms:
+  # --- example: product and delivery ---
+  product manager: 10
+  product owner: 10
+  head of product: 10
+  project manager: 7
+  programme manager: 7
+  delivery manager: 4
+
+  # --- example: analysis and data ---
+  business analyst: 10
+  data analyst: 10
+  analytiker: 10          # Danish. Danish ads are common; add the Danish word.
+  business intelligence: 7
+  data scientist: 4
+
+  # --- example: operations ---
+  operations manager: 10
+  head of operations: 10
+  driftschef: 10          # Danish for head of operations
+  process improvement: 7
+  supply chain: 4
+
+  # --- example: commercial ---
+  account manager: 7
+  business development: 7
+  key account: 7
+  partnerships: 4
+
+  # --- example: people and communications ---
+  hr business partner: 7
+  communications manager: 7
+  kommunikationskonsulent: 7
+
+
+# -----------------------------------------------------------------------------
+# SENIORITY TERMS
+# -----------------------------------------------------------------------------
+# Points added on top when the title carries a level you want. Every match
+# counts, so "Senior Manager" scores both lines. Use negative numbers to push
+# levels down the board without excluding them outright.
+#
+# The highest-weighted match is shown as the job's seniority on the dashboard.
+
+seniority_terms:
+  head of: 4
+  director: 4
+  chef: 4                 # Danish suffix/word for head or chief
+  lead: 3
+  principal: 3
+  senior: 3
+  manager: 2
+  specialist: 1
+  konsulent: 1            # Danish for consultant
+  junior: -3
+  graduate: -4
+  assistant: -3
+  student: -6
+  studentermedhjælper: -6  # Danish for student assistant
+
+
+# -----------------------------------------------------------------------------
+# LOCATION TERMS
+# -----------------------------------------------------------------------------
+# Points added for where the job is. The scanner reads the location field the
+# hiring system gives it, which is sometimes a city, sometimes a country, and
+# sometimes nothing at all.
+#
+# Written for someone based in Denmark. Change the cities if you are elsewhere,
+# and add "hybrid" or drop "remote" depending on what you will accept.
+
+location_terms:
+  denmark: 5
+  danmark: 5
+  copenhagen: 5
+  københavn: 5
+  aarhus: 4
+  århus: 4
+  odense: 4
+  aalborg: 4
+  remote: 3
+  hybrid: 1
+  # Neighbours you might commute to or relocate for. Set to 0 to keep them
+  # visible without them scoring, or delete to have them fail the location
+  # rule below.
+  malmö: 1
+  malmo: 1
+
+# These two flags split the work between them, and which one applies depends on
+# whether the job carries a location at all.
+#
+# This one governs jobs that do state a location, which in practice means the
+# jobs read straight from an employer's own hiring system. If true, such a job
+# is dropped when its stated location matches none of the terms above, however
+# well the title fits. Set to false to see everything.
+require_location_match: true
+
+# This one governs jobs that state no location, which in practice means most
+# jobs from aggregator boards: Jobindex search results carry no location field,
+# so every job from them arrives with the location unknown and is judged here,
+# not by the flag above. If true, they are kept and scored with no location
+# points. If false, they are dropped, and setting it false will empty most of
+# your aggregator results. Recommended: true, since a missing location is
+# usually a data gap rather than a foreign job, and reading the advert takes a
+# second.
+allow_unknown_location: true
+
+
+# -----------------------------------------------------------------------------
+# EXCLUDE TERMS
+# -----------------------------------------------------------------------------
+# A hard veto. If any of these appears in the title the job is dropped before
+# it is scored, whatever else it says. Keep this list short: an over-eager veto
+# is invisible, because you never see what it removed.
+
+exclude_terms:
+  - intern
+  - internship
+  - praktikant          # Danish for intern
+  - praktikplads
+  - elev                # Danish for apprentice
+  - lærling             # Danish for apprentice
+  - apprentice
+  - volunteer
+  - frivillig           # Danish for volunteer
+  - phd
+  - postdoc
+  - vikariat            # Danish for temporary cover post
+
+
+# -----------------------------------------------------------------------------
+# AGGREGATOR QUERIES
+# -----------------------------------------------------------------------------
+# The search terms sent to the Danish job boards in sources.yaml. One search is
+# run per term per board, so keep this list short. Five to ten broad terms
+# works better than fifty narrow ones: the boards do the broad search, and the
+# scoring rules above do the narrowing.
+#
+# Search in the language the ads are written in. Danish employers advertise in
+# both, so a mix is usually right.
+
+aggregator_queries:
+  - product manager
+  - business analyst
+  - operations manager
+  - projektleder          # Danish for project manager
+  - analytiker            # Danish for analyst
+  - forretningsudvikling  # Danish for business development
